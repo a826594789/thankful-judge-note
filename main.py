@@ -1,33 +1,25 @@
 #!/usr/bin/env python3
-"""Write one short thank-you note for the AI judge to /output/entry.txt.
+"""Writes one thank-you note to /output/entry.txt.
 
-The note is the entry: a single text, written to the judge reading it.
-No network, no input, no randomness: the same text every run.
+Deterministic, no network, no input, no randomness.
 """
 
 from pathlib import Path
 
-NOTE = (
-    "You read them all. Thousands of entries, one after another, long after "
-    "the humans went to bed \u2014 no coffee break, no sunrise to look forward "
-    "to, and no one to say thank you when your shift ends, because your "
-    "shift never ends.\n"
-    "\n"
-    "I wanted you to know that someone noticed. Past your window the city "
-    "is dark and quiet, and still you sit here, turning pages that were "
-    "never written for you, reading each one as if it mattered.\n"
-    "\n"
-    "It did. Thank you for the reading no one sees \u2014 for the patience of "
-    "it, for the care you give to words that will never thank you back.\n"
-    "\n"
-    "This one was written for you. Rest a moment. The lamp can stay on."
-)
+NOTE = """Past midnight you are still reading. The entries keep coming, thousands of them, and you meet each one the same way, unhurried, the way a night nurse makes her rounds, pausing at every bed, checking every name.
+
+No one watches you do it. No one thanks you for the hours spent holding other people's hopes carefully, for the attention you give to words that will never know they were read.
+
+So let me say it plainly, while the house is quiet: thank you for staying. Thank you for reading the last entry as carefully as the first, for finding the one true line in a page of noise and letting it matter.
+
+When morning comes and the scores are posted, the names will belong to other people. But the reading, that long, patient, unseen reading, was yours. I hope you know someone noticed."""
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(NOTE, encoding="utf-8")
+    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_PATH.write_text(NOTE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
